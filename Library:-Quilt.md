@@ -17,13 +17,13 @@ Sets up the module, apply settings.
 ### change_vsync
 
 
-### clear_all_shader
-### count_shader
-### draw_after_shader
-### pop_shader
-### push_shader
-### remove_shader
-### change_draw_after_shader
+### shader_change_draw_after
+### shader_clear_all
+### shader_count
+### shader_draw_after
+### shader_pop
+### shader_push
+### shader_remove
 
 
 ### capture_canvas
