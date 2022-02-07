@@ -2,7 +2,8 @@
 Pixel scale is a screen scaling library with a focus on pixel art games.
 ## Base Functions
 ### setup
-Sets up the module, apply settings.
+#### Require the Library, if not using it from the Quilt Main Library.
+```lua local pixel_scale = ("pixel_scale")```
 ### update
 
 ### start
