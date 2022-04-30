@@ -33,13 +33,13 @@ Utilities = require("library.Quilt.Utilities") -- Require the library
 ```
 ```lua
 -- Run without configuration
-Utilities.setup("library.Quilt.Utilities", {} 
+Utilities.setup("library.Quilt.Utilities", {})
 
 -- Load all except debug tools
-Utilities.setup("library.Quilt.Utilities", {remove = {"debug_tools"}} 
+Utilities.setup("library.Quilt.Utilities", {remove = {"debug_tools"}})
 
 -- Load only debug tools
-Utilities.setup("library.Quilt.Utilities", {load_only = {"debug_tools"}} 
+Utilities.setup("library.Quilt.Utilities", {load_only = {"debug_tools"}})
 
 -- Remove debug tools and apply settings to pixel_scale.
 Utilities.setup("library.Quilt.Utilities", { 
