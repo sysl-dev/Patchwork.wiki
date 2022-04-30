@@ -22,7 +22,7 @@ m.palette.create(path_to_image, square_size, named_colors) | Utilities.color.pal
 |square_size|integer|8|
 |named_colors|table|{red = 4, black = 1}|
 
-Returns a table that contains a indexed palette of colors as well as named colors in the same table.
+Returns a table that contains a indexed palette of colors as well as named colors in the same table. It will walk though an image starting from the top left to the bottom right by the square size. This can be used to quickly create palettes from lospec or colors you paint yourself.
 
 [[https://raw.githubusercontent.com/sysl-dev/Patchwork/main/asset/texture/palette/vanilla-milkshake-8x.png|alt=Palette-Vanilla]] - [Vanilla Milkshake Palette](https://lospec.com/palette-list/vanilla-milkshake)
 
@@ -45,6 +45,19 @@ red = {r,g,b,a} -- Same as value 16 above.
 }
 
 ```
+# Set Color Alpha 
+```lua
+m.alpha(color, value) | Utilities.color.alpha(color, value)
+```
+|function parameters|type|example|
+|---|---|---|
+|color|table, 4 floats|{0.0,0.0,0.0,1.0}|
+|value|float, 0.0-1.0|0.5|
+
+Returns a table of 4 values with the last value being the alpha value set.
+
+## Example
+```Utilities.color.alpha({1,1,1,1}, 0.5)``` would return ```{1,1,1,0.5}```
 
 # Color Blend
 ```lua
