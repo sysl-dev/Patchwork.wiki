@@ -1,3 +1,33 @@
+# License
+This library is under the MIT License.
+
+# init / Library Loader
+init/init.setup() will load all the modules for the library at once with configuration passed though from the setup function. All Quilt libraries can be loaded separately if you want to use parts of them for a project. 
+
+The lazy benefits of loading them with the content loader are:
+* Everything is under one namespace/table
+* Less typing / exclude modules you do not want in the setup call
+
+## m.utilities_list
+List of modules that are loaded by default.
+
+## m.setup(path<sup>string</sup>, settings<sup>table</sup>)
+1. Check for settings.load_only<sup>table</sup>, if not found load everything. If found, load only the selected modules.
+2. Check for settings.remove<sup>table</sup>, remove modules listed.
+3. Step though the remaining items, loading them with the provided path. Basically doing the below for each item
+```lua
+-- Clean 
+m.module_name = require(**path** .. "." module_name)
+m.module_name.setup(settings[module_name])
+
+-- Raw
+-- Load the items // Loop over all items left in the utilities_list
+m[utilities_to_load[i]] = require(path .. "." .. utilities_to_load[i])
+-- Apply settings
+m[utilities_to_load[i]].setup(settings[utilities_to_load[i]])
+```
+
+
 # Pixel Scale
 Pixel scale is a screen scaling library with a focus on pixel art games.
 ## Base Functions
