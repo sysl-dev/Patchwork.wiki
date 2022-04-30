@@ -26,7 +26,16 @@ m[utilities_to_load[i]] = require(path .. "." .. utilities_to_load[i])
 -- Apply settings
 m[utilities_to_load[i]].setup(settings[utilities_to_load[i]])
 ```
-
+## main.lua example
+Utilities = require("library.Quilt.Utilities") -- Require the library
+Utilities.setup("library.Quilt.Utilities", { -- Run setup, with a table in the setup table
+  pixel_scale = {                            -- that matches the name of a module that the
+    no_global_changes = false,               -- library loads with config information. 
+    width = BASE_WIDTH or 256,
+    height = BASE_HEIGHT or 144,
+    --scale = 4,
+  }
+})
 
 # Pixel Scale
 Pixel scale is a screen scaling library with a focus on pixel art games.
