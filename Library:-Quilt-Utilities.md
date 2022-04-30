@@ -30,9 +30,18 @@ m[utilities_to_load[i]].setup(settings[utilities_to_load[i]])
 ## main.lua example
 ```lua
 Utilities = require("library.Quilt.Utilities") -- Require the library
-Utilities.setup("library.Quilt.Utilities", {} -- Run without configuration
-Utilities.setup("library.Quilt.Utilities", {remove = {"debug_tools"}} -- Load all except debug tools
-Utilities.setup("library.Quilt.Utilities", {load_only = {"debug_tools"}} -- Load only debug tools
+```
+```lua
+-- Run without configuration
+Utilities.setup("library.Quilt.Utilities", {} 
+
+-- Load all except debug tools
+Utilities.setup("library.Quilt.Utilities", {remove = {"debug_tools"}} 
+
+-- Load only debug tools
+Utilities.setup("library.Quilt.Utilities", {load_only = {"debug_tools"}} 
+
+-- Remove debug tools and apply settings to pixel_scale.
 Utilities.setup("library.Quilt.Utilities", { 
     remove = {"debug_tools"},
     pixel_scale = { 
@@ -40,7 +49,7 @@ Utilities.setup("library.Quilt.Utilities", {
     width = BASE_WIDTH or 256,
     height = BASE_HEIGHT or 144,
     scale = 4,} 
-} -- Remove debug tools and apply settings to pixel_scale.
+} 
 )
 ```
 
