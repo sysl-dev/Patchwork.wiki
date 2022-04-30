@@ -1,6 +1,13 @@
 # License
 This library is under the MIT License.
 
+# Usage Notes
+* Files loaded with the library and the library's content loaders might run into issues if there is extended characters in the file name.
+    * Not sure when I'll fix that, but keep it in mind if you run into issues loading content.
+    * I'm not even sure if it's a real problem, but just in case wanted to mention it.
+* At the top of every module there is a ```m.debug = true``` which will toggle on and off library debug messages. Print has been monkeypatched inside the library to return the module name at the start of any messages. This will not impact print commands outside of the library.
+
+
 # init / Library Loader
 init/init.setup() will load all the modules for the library at once with configuration passed though from the setup function. All Quilt libraries can be loaded separately if you want to use parts of them for a project. 
 
