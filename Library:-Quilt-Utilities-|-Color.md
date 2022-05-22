@@ -1,18 +1,7 @@
-# m.setup(settings) 
-Note, also run though ```Utilities.setup("library.Quilt.Utilities", {color = {},}```
-```lua
--- Settings table, passed though the setup command
-color = {
-load_only = {} -- Load only functions listed
-remove = {} -- Remove these functions from loading.
-}
+# Setup
+See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities) on the main page.
 
--- Example
-color = {
-remove = {"blend"} -- Do not load blend.
-}
-```
-# Create Palette Table 
+# palette
 ```lua
 m.palette.create(path_to_image, square_size, named_colors) | Utilities.color.palette.create(path_to_image, square_size, named_colors)
 ```
@@ -45,7 +34,7 @@ red = {r,g,b,a} -- Same as value 16 above.
 }
 
 ```
-# Set Color Alpha 
+# alpha
 ```lua
 m.alpha(color, value) | Utilities.color.alpha(color, value)
 ```
@@ -59,7 +48,7 @@ Returns a table of 4 values with the last value being the alpha value set.
 ## Example
 ```Utilities.color.alpha({1,1,1,1}, 0.5)``` would return ```{1,1,1,0.5}```
 
-# Color Blend
+# blend
 ```lua
 m.blend(color1, color2, scale) | Utilities.color.blend(color1, color2, scale)
 ```
