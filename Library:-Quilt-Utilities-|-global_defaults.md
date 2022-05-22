@@ -23,3 +23,10 @@ Sets the following:
 io.output():setvbuf("no")
 ```
 Helps reduce lockup when printing.
+
+# table_unpack (Off by Default)
+Sets the following:
+```lua
+table.unpack = unpack
+```
+Load unpack into table.unpack.
