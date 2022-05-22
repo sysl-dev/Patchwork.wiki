@@ -1,6 +1,8 @@
 # m.setup(settings) 
 This module loads everything by default.
 
+Note: If
+
 # get_file_list
 Returns a table of files/directories with path included.
 ```lua
@@ -41,10 +43,13 @@ Utilities.content_loader.flat_lua("screen", "asset/screen")
 -- screen.shop
 ```
 
-# flat_lua
+# flat_shader
 Require all shader files under a directory to a global table.
 
 **Note: May not like extended character filenames.**
+
+This will also validate each shader and print a warning if they fail.
+
 ```lua
 Utilities.content_loader.flat_shader(name_of_global_table, path)
 Texture = {}
