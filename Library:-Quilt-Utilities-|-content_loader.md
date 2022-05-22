@@ -1,7 +1,7 @@
 # m.setup(settings) 
 This module loads everything by default.
 
-Note: If
+Note: If a function starts with flat_ it will not create sub-tables for items.
 
 # get_file_list
 Returns a table of files/directories with path included.
