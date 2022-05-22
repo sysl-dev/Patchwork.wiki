@@ -3,7 +3,7 @@ See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library
 
 # palette
 ```lua
-m.palette.create(path_to_image, square_size, named_colors) | Utilities.color.palette.create(path_to_image, square_size, named_colors)
+Utilities.color.palette.create(path_to_image, square_size, named_colors)
 ```
 |function parameters|type|example|
 |---|---|---|
@@ -36,7 +36,7 @@ red = {r,g,b,a} -- Same as value 16 above.
 ```
 # alpha
 ```lua
-m.alpha(color, value) | Utilities.color.alpha(color, value)
+Utilities.color.alpha(color, value)
 ```
 |function parameters|type|example|
 |---|---|---|
@@ -50,7 +50,7 @@ Returns a table of 4 values with the last value being the alpha value set.
 
 # blend
 ```lua
-m.blend(color1, color2, scale) | Utilities.color.blend(color1, color2, scale)
+Utilities.color.blend(color1, color2, scale)
 ```
 |function parameters|type|example|
 |---|---|---|
@@ -61,4 +61,14 @@ m.blend(color1, color2, scale) | Utilities.color.blend(color1, color2, scale)
 Returns a table with a linear blend of two colors, with 0.0 being fully color1 and 1.0 being fully color2. ```m.blend({0.0,0.0,0.0,1.0}, {1.0,1.0,1.0,1.0}, 0.5)``` should return ```{0.5,0.5,0.5,1.0}```
 
 
+# hex2color
+```lua
+Utilities.color.hex2color(color_String)
+```
+|function parameters|type|example|
+|---|---|---|
+|color_String|string (no alpha) |"FF0000"|
+|color_String|string (alpha) |"FF0000AA"|
+|color_String|string (pound prefix) |"#FF0000AA"|
 
+Returns a table containing a R,G,B,A value converted to the 0.0-1.0 scale.
