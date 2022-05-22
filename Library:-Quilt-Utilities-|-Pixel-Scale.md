@@ -69,68 +69,95 @@ Utilities.pixel_scale.resize_smaller()
 Change VSYNC settings.
 ```lua
 Utilities.pixel_scale.change_vsync(num)
--- 
 ```
 
 ## Shader Functions
+### Shader Pools
+```lua
+-- Scale Breaking Filters, apples after scaling. (Does not follow the scale)
+Utilities.pixel_scale.scale_breaking_shader = {}
+
+-- Always on, apples after the shader pool (Follows the scale)
+Utilities.pixel_scale.always_on_shaders = {}
+
+-- Full screen impacting shaders (Follows the scale)
+Utilities.pixel_scale.shader_pool = {}
+```
+
 ### shader_change_draw_after
+Send a function to be run after all shaders are done drawing.
 ```lua
-Utilities.pixel_scale.
-```
-
-### shader_clear_all
-```lua
-Utilities.pixel_scale.
-```
-
-### shader_count
-```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.shader_change_draw_after(fun)
 ```
 
 ### shader_draw_after
+Function modified by shader_change_draw_after.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.shader_draw_after()
+```
+
+### shader_count
+Counts the shaders currently in one of the pools above.
+```lua
+Utilities.pixel_scale.shader_count(pool)
+```
+
+### shader_clear_all
+Removes the shaders currently in one of the pools above.
+```lua
+Utilities.pixel_scale.shader_clear_all(pool)
 ```
 
 ### shader_pop
+Remove the last added shader in one of the pools above.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.shader_pop(pool)
 ```
 
 ### shader_push
+Push a shader into one of the pools above.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.shader_push(love_shader, pool)
 ```
 
 ### shader_remove
+Remove all of one shader type from one of the pools above.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.shader_remove(love_shader, pool)
 ```
 
 
 ## Canvas Functions
 ### capture_canvas
+Capture the current canvas to an image for later use. 
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.capture_canvas(name)
+-- name is optional, "default" will be used if none is supplied.
 ```
 
 ### capture_check
+Check to see if the named capture exists.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.capture_check(name)
+-- name is optional, "default" will be used if none is supplied.
 ```
 
 ### capture_draw
+Draw the capture, uses the standard [love.graphics.draw](https://love2d.org/wiki/love.graphics.draw) options.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.capture_draw(name, ...)
+-- name is optional, "default" will be used if none is supplied.
 ```
 
 ### capture_flush
+Flush all captures.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.capture_flush()
 ```
 
 ### capture_remove
+Remove a named capture.
 ```lua
-Utilities.pixel_scale.
+Utilities.pixel_scale.capture_remove(name)
+-- name is optional, "default" will be used if none is supplied.
 ```
