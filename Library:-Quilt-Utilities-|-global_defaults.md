@@ -1,0 +1,25 @@
+# Setup
+See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities) on the main page.
+
+# nearest_filter
+Sets the following:
+```lua
+love.graphics.setDefaultFilter("nearest", "nearest", 1)
+```
+This will force pixel perfect graphics on everything that scales. 
+
+Default: linear.
+
+# line_rough
+Sets the following:
+```lua
+love.graphics.setLineStyle("rough")
+```
+This will force pixel perfect graphics on drawing shapes in Löve.
+
+# faster_print
+Sets the following:
+```lua
+io.output():setvbuf("no")
+```
+Helps reduce lockup when printing.
