@@ -8,7 +8,7 @@ This library is under the MIT License.
 * At the top of every module there is a ```m.debug = true``` which will toggle on and off library debug messages. Print has been monkeypatched inside the library to return the module name at the start of any messages. This will not impact print commands outside of the library.
 
 
-# init / Library Loader
+# Setup Table Details
 init/init.setup() will load all the modules for the library at once with configuration passed though from the setup function. All Quilt libraries can be loaded separately if you want to use parts of them for a project. 
 
 The lazy benefits of loading them with the content loader are:
