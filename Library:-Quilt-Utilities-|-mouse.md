@@ -1,4 +1,4 @@
 # Setup
-This library loads everything.
+This module loads everything by default.
 
 # In Progress
