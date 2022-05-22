@@ -1,4 +1,4 @@
 # Setup
-See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities) on the main page.
+This library loads everything.
 
 # In Progress
