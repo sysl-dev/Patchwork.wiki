@@ -30,3 +30,10 @@ Sets the following:
 table.unpack = unpack
 ```
 Load unpack into table.unpack.
+
+# gfind_fix (Off by Default)
+Sets the following:
+```lua
+string.gfind = string.gmatch
+```
+String.gfind still exists with some versions of LuaJIT but not in others. This forces string.gfind to be string.gmatch.
