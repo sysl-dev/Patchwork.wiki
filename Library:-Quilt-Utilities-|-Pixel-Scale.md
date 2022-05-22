@@ -128,6 +128,7 @@ Utilities.pixel_scale.shader_remove(love_shader, pool)
 
 
 ## Canvas Functions
+**Note:** You can access captures manually though ``` Utilities.pixel_scale.screen_capture[name]```, with the imageData being sent to ```Utilities.pixel_scale.screen_capture_imagedata[name]```
 ### capture_canvas
 Capture the current canvas to an image for later use. 
 ```lua
