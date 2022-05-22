@@ -1,17 +1,6 @@
-# m.setup(settings) 
-Note, also run though ```Utilities.setup("library.Quilt.Utilities", {color = {},}```
-```lua
--- Settings table, passed though the setup command
-color = {
-load_only = {} -- Load only functions listed
-remove = {} -- Remove these functions from loading.
-}
+# Setup
+See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities) on the main page.
 
--- Example
-color = {
-remove = {"lg-resetcolor"} -- Do not load lg-resetcolor.
-}
-```
 # lg-resetcolor
 Create the function ```love.graphics.resetColor()``` that will set the color back to white.
 
