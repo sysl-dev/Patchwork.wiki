@@ -23,3 +23,7 @@ WBox.add_rule("post", "fun", function (a, b, coll, normalimpulse, tangentimpulse
   print("post", a, b, coll, normalimpulse, tangentimpulse)
 end)
 ```
+
+### Box2D Weirdness
+#### Rectangle Shapes
+When working on pixel perfect scales, you may want to remove 0.5 from the width and height of your rectangles. This appears to remove any floating issues with them.
