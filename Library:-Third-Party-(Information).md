@@ -5,7 +5,7 @@
 |---|---|---|
 |Enrique García Cota|MIT License|[GitHub](https://github.com/kikito/anim8)|
 
-## DEEP SLOG
+## Deep Slog
 ### Original Library (Deep)
 |Author|License|Link|
 |---|---|---|
