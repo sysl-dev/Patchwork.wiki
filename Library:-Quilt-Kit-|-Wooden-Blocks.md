@@ -29,6 +29,11 @@ end)
 Does what it says on the tin, acts like a rope.
 
 ![image](https://user-images.githubusercontent.com/13181256/172536472-158c766b-10c3-4ef3-9f23-a89ee9ea9dff.png)
+#### Distance Joint
+Acts like there is a stick between two objects. Note, the stick can overlap with the objects. May be worthwhile to use revolve joints w/ rectangles instead. 
+
+![image](https://user-images.githubusercontent.com/13181256/172537074-783bb3ec-ec56-4342-9477-073c2f5072f0.png)
+
 
 
 ### Box2D Weirdness
