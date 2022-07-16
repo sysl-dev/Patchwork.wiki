@@ -18,7 +18,28 @@ Wb.setup({
   -- You can also pass a table to change the debug colors used for testing.
 })
 ```
-
+3. Add the update code under the love.update callback.
+```lua
+Wb.update(dt, Wb.object_pool, Wb.joint_pool)
+```
+4. Add a debug drawing function under the love.draw callback.
+```lua
+Wb.debug_draw_pool(Wb.object_pool, Wb.joint_pool, [Display Object Names: true/false])
+```
+5. Create some shapes under the love.load callback.
+```lua
+-- Note BASE_HEIGHT and BASE_WIDTH are the width/height of the window.
+local BASE_WIDTH, BASE_HEIGHT = love.graphics.getDimensions()
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  x = 0,
+  y = BASE_HEIGHT - 10,
+  w = BASE_WIDTH,
+  h = 10,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+```
 
 ## Changing the Update Loop
 ### Add Callback Rules
