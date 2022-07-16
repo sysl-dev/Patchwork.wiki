@@ -89,6 +89,24 @@ mask = [table/number (nil)]   -- Sets the category masks of the fixture.
                               -- fixture also has a category of this fixture selected. 
 ```
 
+### Built in Shapes
+1. rectangle, circle, triangle, triangle-right, hexagon, glass
+
+![image](https://user-images.githubusercontent.com/13181256/179370830-d3620578-0700-40d7-9f52-d9c22886c620.png)
+
+2. wine-glass, heart, spade, diamond, cross, star
+
+![image](https://user-images.githubusercontent.com/13181256/179370876-2ddf1323-17b0-4b56-ae4e-53a17f09974a.png)
+
+3. arrow, moon, pentagon, octogon, trapezoid, parallelogram
+
+![image](https://user-images.githubusercontent.com/13181256/179370934-d88f0de8-9487-4b2e-a274-cbb4ecb7c506.png)
+
+4. kite, club, tall-gem, gem, four-star, stairs
+
+![image](https://user-images.githubusercontent.com/13181256/179370956-0b95f2ae-62ee-4c25-8e7e-8f632fa630a3.png)
+
+
 ## Changing the Update Loop
 ### Add Callback Rules
 Making changes to a [World](https://love2d.org/wiki/World) is not allowed inside of the beginContact, endContact, preSolve, and postSolve callback functions, as BOX2D locks the world during these callbacks.
