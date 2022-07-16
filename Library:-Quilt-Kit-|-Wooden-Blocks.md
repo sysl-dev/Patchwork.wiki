@@ -1,6 +1,25 @@
 # About Wooden Blocks
 Wooden Blocks is a library that makes using Box2D a bit easier in love.
 
+## Using the Library
+1. Require it.
+```lua
+local Wb = require("library.Quilt.Wooden_Blocks")
+```
+2. Run the setup and assign defaults.
+```lua
+Wb.setup({
+  world_gravity_x = 0, -- Gravity V (Negitive is ^)
+  world_gravity_y = 320, -- Gravity > (Negitive is <)
+  world_allow_sleep = true, -- Allow non-moving objects to sleep. (Likely will always be true)
+  pixels_per_meter = 16, -- How big is a meter in your world in pixels.
+  mouse = {Utilities.pixel_scale.mouse.get_x, Utilities.pixel_scale.mouse.get_y}, -- Using a non-standard mouse? Pass the function here.
+  pause = false, -- Start Paused?
+  -- You can also pass a table to change the debug colors used for testing.
+})
+```
+
+
 ## Changing the Update Loop
 ### Add Callback Rules
 Making changes to a [World](https://love2d.org/wiki/World) is not allowed inside of the beginContact, endContact, preSolve, and postSolve callback functions, as BOX2D locks the world during these callbacks.
