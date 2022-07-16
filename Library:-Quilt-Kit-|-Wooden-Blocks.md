@@ -68,7 +68,26 @@ lock_angle = [true/false] -- Can this object rotate?
 gravity_scale = [number (1)] -- How much does gravity impact this object?
 __scale = [true/false] -- Drawing command, if using built in simple drawing, scale to shape.
 ```
+### Optional Values - Groups/Masking
+```lua
+group = [number (0)] -- Sets the group the fixture belongs to. 
+                     -- Fixtures with the same group will always 
+                     -- collide if the group is positive or never 
+                     -- collide if it's negative. The group zero 
+                     -- means no group. 
 
+category = [table/number (1)] -- Sets the categories the fixture belongs to. 
+                              -- There can be up to 16 categories represented 
+                              -- as a number from 1 to 16.
+
+mask = [table/number (nil)]   -- Sets the category masks of the fixture. 
+                              -- There can be up to 16 categories represented 
+                              -- as a number from 1 to 16.
+
+                              -- This fixture will NOT collide with the fixtures
+                              -- that are in the selected categories if the other 
+                              -- fixture also has a category of this fixture selected. 
+```
 
 ## Changing the Update Loop
 ### Add Callback Rules
