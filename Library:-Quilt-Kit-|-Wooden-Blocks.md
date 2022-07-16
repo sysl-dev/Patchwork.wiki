@@ -36,10 +36,39 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 10,
   body_type = "static",
-  img = "floor",
-  __scale = true,
 })
 ```
+
+## Creating Objects 
+### Required Values
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  x = 0, -- X Position
+  y = BASE_HEIGHT - 10, -- Y Position 
+  w = BASE_WIDTH, -- Width 
+  h = 10, -- Height 
+  body_type = "dynamic", -- static, dynamic or kinematic 
+})
+```
+### Optional Values
+```lua
+shape = [string] -- What shape to use, defaults to rectangle. 
+radius = [number] -- if used for non-circle shapes, w/h become radius*2
+mass = [number] -- How heavy something is. (Use Density instead)
+density = [number] -- How dense the mass is in the object. 
+sensor = [true/false] -- Used for sensing things / no collision
+restitution = [0.0/1.0] -- How fast the object comes to a stop. Between 0.0 (Brick) - 1.0 (Infinite)
+friction = [0.0/1.0] -- How objects slide against this object. 0 - friction-less to 1.0 sandpaper
+angle = [number] -- Starting angle
+active = [true/false] -- Is this object active?
+can_sleep  = [true/false] -- Can this object sleep if inactive?
+angular_damping  = [0.0/1.0] -- A spinning body with no damping and no external forces will continue spinning indefinitely.
+bullet = [true/false] -- Spends more time checking this shapes calculations for impact.
+lock_angle = [true/false] -- Can this object rotate?
+gravity_scale = [number (1)] -- How much does gravity impact this object?
+__scale = [true/false] -- Drawing command, if using built in simple drawing, scale to shape.
+```
+
 
 ## Changing the Update Loop
 ### Add Callback Rules
