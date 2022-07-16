@@ -60,4 +60,15 @@ Connects two objects like they are on a sliding door. They can slide away a set 
 ![image](https://user-images.githubusercontent.com/13181256/179367404-602edc1f-1769-4b4b-a507-9453d8c68724.png) ->
 ![image](https://user-images.githubusercontent.com/13181256/179367315-72ea521e-9518-48e4-9a1f-140c15655c5c.png)
 
+### Mouse Joint
+Connect the object to an x/y position and the object will do it's best to follow it. This can be the mouse.
+
+![love_FdRZSYl9bd](https://user-images.githubusercontent.com/13181256/179367477-86a2d1c8-8be7-40e1-8a41-7da835f87ba9.gif)
+
+### Friction Joint
+Reduces speed between two objects. Really needs a watcher to be useful.
+
+### Motor Joint
+Link two objects and control the relative motion between them. Position and rotation offsets must be specified once the Motor Joint has been created, as well as the maximum motor force and torque that will be be applied to reach the target offsets. 
+
 
