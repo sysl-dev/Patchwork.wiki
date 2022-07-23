@@ -154,7 +154,7 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
   name = "see-saw",
   type = "rope",
   collide_connected = true,
-  pool = scene.object_pool,
+  pool = Wb.object_pool,
   body1 = Wb.get_body_by_name("block1", Wb.object_pool),
   body2 = Wb.get_body_by_name("block2", Wb.object_pool),
   x1 = Wb.get_properties_by_name("block1").cx,
@@ -208,7 +208,7 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
   name = "joint2",
   type = "distance",
   collide_connected = true,
-  pool = scene.object_pool,
+  pool = Wb.object_pool,
   body1 = Wb.get_body_by_name("block1", Wb.object_pool),
   body2 = Wb.get_body_by_name("block2", Wb.object_pool),
   x1 = Wb.get_properties_by_name("block1").cx,
@@ -262,11 +262,11 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
   name = "joint3",
   type = "weld",
   collide_connected = true,
-  pool = scene.object_pool,
+  pool = Wb.object_pool,
   body1 = Wb.get_body_by_name("block1", Wb.object_pool),
   body2 = Wb.get_body_by_name("block2", Wb.object_pool),
-  x1 = Wb.get_properties_by_name("block1").cx + Wb.get_properties_by_name("block1").w/2,
-  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x = Wb.get_properties_by_name("block1").cx + Wb.get_properties_by_name("block1").w/2,
+  y = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
 })
 ```
 ![image](https://user-images.githubusercontent.com/13181256/180619868-bd7d8d8f-1d14-44d7-82b1-7734d24b4567.png)
@@ -313,7 +313,7 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
   name = "joint4",
   type = "revolute",
   collide_connected = true,
-  pool = scene.object_pool,
+  pool = Wb.object_pool,
   body1 = Wb.get_body_by_name("block1", Wb.object_pool),
   body2 = Wb.get_body_by_name("block2", Wb.object_pool),
   x = Wb.get_properties_by_name("block1").cx + 8 + 10,
@@ -322,22 +322,209 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ```
 ![image](https://user-images.githubusercontent.com/13181256/180620429-01671871-0cff-47c7-a07a-4e1dec4551b1.png)
 
-
 ## Wheel Joint
 Allows the objects to pull apart from each other while pulling back together. Think like a pull-cord on a toy, if enough force is applied it separates, but one the force is removed it pulls back in. 
 
 ![image](https://user-images.githubusercontent.com/13181256/179366148-31fbaf4e-2b32-45bf-b772-52b9ab195fd8.png)
+
+### Create
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 + 16 * 1,
+  y = BASE_HEIGHT/2, 
+  radius = 8,
+  body_type = "dynamic",
+  shape = "circle",
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 - 16 * 1,
+  y = BASE_HEIGHT/2, 
+  radius = 8,
+  body_type = "dynamic",
+  shape = "circle",
+})
+
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "cool_wheel",
+  type = "wheel",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1", Wb.object_pool).cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x2 = Wb.get_properties_by_name("block1", Wb.object_pool).cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+  ax = 0.5,
+  ay = 0,
+})
+
+Wb.get_joint_by_name("cool_wheel"):setMaxMotorTorque(1000)
+Wb.get_joint_by_name("cool_wheel"):setMotorSpeed(360)
+Wb.get_joint_by_name("cool_wheel"):setMotorEnabled(true)
+Wb.get_joint_by_name("cool_wheel"):setSpringFrequency(10)
+Wb.get_joint_by_name("cool_wheel"):setSpringDampingRatio(0)
+```
+![image](https://user-images.githubusercontent.com/13181256/180621928-742f811c-e7e1-4fec-ac37-fb06b129e47c.png)
+
 
 ## Gear Joint
 Connects two [prismatic](https://love2d.org/wiki/PrismaticJoint) or [revolute](https://love2d.org/wiki/RevoluteJoint) joints. Allows you to force something to behave as interconnected.
 
 ![image](https://user-images.githubusercontent.com/13181256/179367098-473f2c7e-d082-4975-b806-38647a0a18ff.png)
 
+### Create
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block3",
+  x = BASE_WIDTH/2 + 18 * 3,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "jointa",
+  type = "revolute",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x = Wb.get_properties_by_name("block1").cx + 8 + 10,
+  y = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "jointb",
+  type = "revolute",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block2", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block3", Wb.object_pool),
+  x = Wb.get_properties_by_name("block2").cx + 8 + 10,
+  y = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+})
+
+Wb.joint_pool[#Wb.joint_pool + 1] = Wb.create_joint({
+  name = "linked-jointa-jointb",
+  type = "gear",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  joint1 = Wb.get_joint_by_name("jointa", Wb.joint_pool),
+  joint2 = Wb.get_joint_by_name("jointb"),
+  ratio = -1,
+})
+```
+
+![image](https://user-images.githubusercontent.com/13181256/180622212-8ed8f876-7287-4608-b9c0-f3e33fcd96a5.png)
+
+
 ## Prismatic Joint
 Connects two objects like they are on a sliding door. They can slide away a set distance and can slide together. 
 ![image](https://user-images.githubusercontent.com/13181256/179367311-0d290886-7359-49a4-b228-1f49860a2394.png) -> 
 ![image](https://user-images.githubusercontent.com/13181256/179367404-602edc1f-1769-4b4b-a507-9453d8c68724.png) ->
 ![image](https://user-images.githubusercontent.com/13181256/179367315-72ea521e-9518-48e4-9a1f-140c15655c5c.png)
+
+### Create 
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "jointa",
+  type = "prismatic",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1").cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x2 = Wb.get_properties_by_name("block2").cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+  ax = 1,
+  ay = 0,
+})
+
+Wb.get_joint_by_name("jointa"):setLowerLimit(24)
+Wb.get_joint_by_name("jointa"):setUpperLimit(32)
+```
+![image](https://user-images.githubusercontent.com/13181256/180622642-5ebe022e-478a-41f8-a52a-43f579293257.png)
+
 
 ## Mouse Joint
 Connect the object to an x/y position and the object will do it's best to follow it. This can be the mouse.
