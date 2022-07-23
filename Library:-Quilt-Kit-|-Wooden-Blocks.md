@@ -42,8 +42,8 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
 })
 ```
 
-## Creating Objects 
-### Required Values
+# Creating Objects 
+## Required Values
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   x = 0, -- X Position
@@ -92,7 +92,7 @@ mask = [table/number (nil)]   -- Sets the category masks of the fixture.
                               -- fixture also has a category of this fixture selected. 
 ```
 
-### Built in Shapes
+## Built in Shapes
 1. rectangle, circle, triangle, triangle-right, hexagon, glass
 
 ![image](https://user-images.githubusercontent.com/13181256/179370830-d3620578-0700-40d7-9f52-d9c22886c620.png)
@@ -110,34 +110,15 @@ mask = [table/number (nil)]   -- Sets the category masks of the fixture.
 ![image](https://user-images.githubusercontent.com/13181256/179370956-0b95f2ae-62ee-4c25-8e7e-8f632fa630a3.png)
 
 
-## Changing the Update Loop
-### Add Callback Rules
-Making changes to a [World](https://love2d.org/wiki/World) is not allowed inside of the beginContact, endContact, preSolve, and postSolve callback functions, as BOX2D locks the world during these callbacks.
-```lua
-WBox.add_rule("begin", "fun", function (a, b, coll)
-  print("begin", a, b, coll)
-end)
 
-WBox.add_rule("end", "fun", function (a, b, coll)
-  print("end", a, b, coll)
-end)
 
-WBox.add_rule("pre", "fun", function (a, b, coll)
-  print("pre", a, b, coll)
-end)
-
-WBox.add_rule("post", "fun", function (a, b, coll, normalimpulse, tangentimpulse)
-  print("post", a, b, coll, normalimpulse, tangentimpulse)
-end)
-```
-
-## Creating Joints
-### Rope Joint
+# Creating Joints
+## Rope Joint
 Does what it says on the tin, acts like a rope.
 
 ![image](https://user-images.githubusercontent.com/13181256/172536472-158c766b-10c3-4ef3-9f23-a89ee9ea9dff.png)
 
-#### Creating
+### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "floor",
@@ -186,12 +167,12 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ![image](https://user-images.githubusercontent.com/13181256/180619139-76a2bfc9-bc3b-4025-8ac8-52cafcf0bc9b.png)
 
 
-### Distance Joint
+## Distance Joint
 Acts like there is a stick between two objects. Note, the stick can overlap with the objects. May be worthwhile to use revolve joints w/ rectangles instead. 
 
 ![image](https://user-images.githubusercontent.com/13181256/172537074-783bb3ec-ec56-4342-9477-073c2f5072f0.png)
 
-#### Creating
+### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "floor",
@@ -240,42 +221,62 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 
 
 
-### Weld Joint
+## Weld Joint
 Connect two objects together at any point in the world. 
 
 ![image](https://user-images.githubusercontent.com/13181256/179366313-14ca6c2c-a6b6-4de7-91e2-b000135b0410.png)
 
-### Revolute Joint
+## Revolute Joint
 Connect two objects together as if they had a hinge between each point.
 
 ![image](https://user-images.githubusercontent.com/13181256/179366361-88c5d9b7-08a6-46f7-8600-c1cbf2c9dda2.png)
 
 
-### Wheel Joint
+## Wheel Joint
 Allows the objects to pull apart from each other while pulling back together. Think like a pull-cord on a toy, if enough force is applied it separates, but one the force is removed it pulls back in. 
 
 ![image](https://user-images.githubusercontent.com/13181256/179366148-31fbaf4e-2b32-45bf-b772-52b9ab195fd8.png)
 
-### Gear Joint
+## Gear Joint
 Connects two [prismatic](https://love2d.org/wiki/PrismaticJoint) or [revolute](https://love2d.org/wiki/RevoluteJoint) joints. Allows you to force something to behave as interconnected.
 
 ![image](https://user-images.githubusercontent.com/13181256/179367098-473f2c7e-d082-4975-b806-38647a0a18ff.png)
 
-### Prismatic Joint
+## Prismatic Joint
 Connects two objects like they are on a sliding door. They can slide away a set distance and can slide together. 
 ![image](https://user-images.githubusercontent.com/13181256/179367311-0d290886-7359-49a4-b228-1f49860a2394.png) -> 
 ![image](https://user-images.githubusercontent.com/13181256/179367404-602edc1f-1769-4b4b-a507-9453d8c68724.png) ->
 ![image](https://user-images.githubusercontent.com/13181256/179367315-72ea521e-9518-48e4-9a1f-140c15655c5c.png)
 
-### Mouse Joint
+## Mouse Joint
 Connect the object to an x/y position and the object will do it's best to follow it. This can be the mouse.
 
 ![love_FdRZSYl9bd](https://user-images.githubusercontent.com/13181256/179367477-86a2d1c8-8be7-40e1-8a41-7da835f87ba9.gif)
 
-### Friction Joint
+## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
 
-### Motor Joint
+## Motor Joint
 Link two objects and control the relative motion between them. Position and rotation offsets must be specified once the Motor Joint has been created, as well as the maximum motor force and torque that will be be applied to reach the target offsets. 
 
 
+# Changing the Update Loop
+## Add Callback Rules
+Making changes to a [World](https://love2d.org/wiki/World) is not allowed inside of the beginContact, endContact, preSolve, and postSolve callback functions, as BOX2D locks the world during these callbacks.
+```lua
+WBox.add_rule("begin", "fun", function (a, b, coll)
+  print("begin", a, b, coll)
+end)
+
+WBox.add_rule("end", "fun", function (a, b, coll)
+  print("end", a, b, coll)
+end)
+
+WBox.add_rule("pre", "fun", function (a, b, coll)
+  print("pre", a, b, coll)
+end)
+
+WBox.add_rule("post", "fun", function (a, b, coll, normalimpulse, tangentimpulse)
+  print("post", a, b, coll, normalimpulse, tangentimpulse)
+end)
+```
