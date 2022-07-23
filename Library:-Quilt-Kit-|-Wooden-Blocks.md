@@ -536,7 +536,7 @@ end
 
 ### Create (Standard)
 ```lua
-local followme = {x = 100, y = 100}
+local followme = {x = 100, y = 100} -- This is what we use as a virtual cursor.
 
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "floor",
@@ -566,7 +566,16 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
   x = Wb.get_properties_by_name("block1").cx,
   y = Wb.get_properties_by_name("block1").cy,
 })
+
+-- Top of file
+local t = 0
+-- In love update
+t = t + dt
+followme.x = 100 + math.sin(t * 10) * 50
+Wb.get_joint_by_name("follow_followme"):setTarget(followme.x, followme.y)
 ```
+![love_gUPG8vEYkC](https://user-images.githubusercontent.com/13181256/180623181-8844a8d0-b620-4c23-8ec5-e94108db44ee.gif)
+
 
 ## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
