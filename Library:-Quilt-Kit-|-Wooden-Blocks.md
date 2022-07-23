@@ -34,6 +34,7 @@ Wb.debug_draw_pool(Wb.object_pool, Wb.joint_pool, [Display Object Names: true/fa
 -- Note BASE_HEIGHT and BASE_WIDTH are the width/height of the window.
 local BASE_WIDTH, BASE_HEIGHT = love.graphics.getDimensions()
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
   x = 0,
   y = BASE_HEIGHT - 10,
   w = BASE_WIDTH,
