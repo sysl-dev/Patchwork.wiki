@@ -594,7 +594,7 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "block1",
   x = BASE_WIDTH/2 - 18 * 1,
-  y = BASE_HEIGHT/2, 
+  y = 50, 
   w = 16,
   h = 16,
   body_type = "dynamic",
@@ -603,7 +603,7 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "block2",
   x = BASE_WIDTH/2 + 18 * 1,
-  y = BASE_HEIGHT/2, 
+  y = 50, 
   w = 16,
   h = 16,
   body_type = "dynamic",
@@ -636,9 +636,107 @@ Wb.joint_pool[#Wb.joint_pool + 1] = Wb.create_joint({
 ## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
 
+### Create
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = 50, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = 50, 
+  w = 64,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool + 1] = Wb.create_joint({
+  name = "therub",
+  type = "friction",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1", Wb.object_pool).cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x2 = Wb.get_properties_by_name("block2", Wb.object_pool).cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+ 
+})
+
+Wb.get_joint_by_name("therub"):setMaxForce(20)
+Wb.get_joint_by_name("therub"):setMaxTorque(200)
+```
+![image](https://user-images.githubusercontent.com/13181256/180624742-3d4f2f13-b1af-4061-acc0-e7c43fbd454b.png)
+
+
 ## Motor Joint
 Link two objects and control the relative motion between them. Position and rotation offsets must be specified once the Motor Joint has been created, as well as the maximum motor force and torque that will be be applied to reach the target offsets. 
 
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = 50, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 - 18 * 2,
+  y = 50, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool + 1] = Wb.create_joint({
+  name = "motorz",
+  type = "motor",
+  collide_connected = true,
+  correction_factor = 0.5,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+})
+
+Wb.get_joint_by_name("motorz"):setLinearOffset(5,5)
+Wb.get_joint_by_name("motorz"):setAngularOffset(20)
+Wb.get_joint_by_name("motorz"):setMaxForce(200)
+Wb.get_joint_by_name("motorz"):setMaxTorque(200)
+```
+
+![image](https://user-images.githubusercontent.com/13181256/180624928-136b7884-b87d-4f67-80b1-26d4fae7d8aa.png)
 
 # Changing the Update Loop
 ## Add Callback Rules
