@@ -116,8 +116,6 @@ mask = [table/number (nil)]   -- Sets the category masks of the fixture.
 ## Rope Joint
 Does what it says on the tin, acts like a rope.
 
-![image](https://user-images.githubusercontent.com/13181256/172536472-158c766b-10c3-4ef3-9f23-a89ee9ea9dff.png)
-
 ### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -127,7 +125,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -170,8 +167,6 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ## Distance Joint
 Acts like there is a stick between two objects. Note, the stick can overlap with the objects. May be worthwhile to use revolve joints w/ rectangles instead. 
 
-![image](https://user-images.githubusercontent.com/13181256/172537074-783bb3ec-ec56-4342-9477-073c2f5072f0.png)
-
 ### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -181,7 +176,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -224,8 +218,6 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ## Weld Joint
 Connect two objects together at any point in the world. 
 
-![image](https://user-images.githubusercontent.com/13181256/179366313-14ca6c2c-a6b6-4de7-91e2-b000135b0410.png)
-
 ### Create
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -235,7 +227,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -275,8 +266,6 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ## Revolute Joint
 Connect two objects together as if they had a hinge between each point.
 
-![image](https://user-images.githubusercontent.com/13181256/179366361-88c5d9b7-08a6-46f7-8600-c1cbf2c9dda2.png)
-
 ### Create
 ```lua 
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -286,7 +275,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -325,8 +313,6 @@ Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
 ## Wheel Joint
 Allows the objects to pull apart from each other while pulling back together. Think like a pull-cord on a toy, if enough force is applied it separates, but one the force is removed it pulls back in. 
 
-![image](https://user-images.githubusercontent.com/13181256/179366148-31fbaf4e-2b32-45bf-b772-52b9ab195fd8.png)
-
 ### Create
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -336,7 +322,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -386,8 +371,6 @@ Wb.get_joint_by_name("cool_wheel"):setSpringDampingRatio(0)
 ## Gear Joint
 Connects two [prismatic](https://love2d.org/wiki/PrismaticJoint) or [revolute](https://love2d.org/wiki/RevoluteJoint) joints. Allows you to force something to behave as interconnected.
 
-![image](https://user-images.githubusercontent.com/13181256/179367098-473f2c7e-d082-4975-b806-38647a0a18ff.png)
-
 ### Create
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
@@ -397,7 +380,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -481,7 +463,6 @@ Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   w = BASE_WIDTH,
   h = 16,
   body_type = "static",
-  img = "floor",
   __scale = true,
 })
 
@@ -528,6 +509,29 @@ Wb.get_joint_by_name("jointa"):setUpperLimit(32)
 
 ## Mouse Joint
 Connect the object to an x/y position and the object will do it's best to follow it. This can be the mouse.
+
+### Create (Mouse Click)
+```lua
+local mousecount = 0 -- Make sure you set this to 0 if you clear the objects loaded.
+function love.mousepressed(x,y,button)
+  if button == 1 then 
+    local created = Wb.create_mouse_joint({
+      joint_pool = Wb.joint_pool,
+      more_than_one_mouse_joint = true,
+      name = "mouse" .. tostring(mousecount)
+    })
+    if created then mousecount = mousecount + 1 end
+  end
+  if button == 2 then 
+    local removed, removed_count = Wb.remove_mouse_joint({
+      joint_pool = Wb.joint_pool,
+      name = "mouse" .. tostring(mousecount - 1),
+      remove_one = false,
+    })
+    if removed then mousecount = mousecount - removed_count end
+  end -- print(mousecount)
+end
+```
 
 ![love_FdRZSYl9bd](https://user-images.githubusercontent.com/13181256/179367477-86a2d1c8-8be7-40e1-8a41-7da835f87ba9.gif)
 
