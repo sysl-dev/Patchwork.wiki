@@ -1,6 +1,9 @@
 # About Wooden Blocks
 Wooden Blocks is a library that makes using Box2D a bit easier in love.
 
+# Download
+Grab the latest version [https://github.com/sysl-dev/Patchwork/tree/main/library/Quilt/Kit/Wooden_Blocks](here), or use the [https://github.com/sysl-dev/Patchwork](full Patchwork Library).
+
 ## Using the Library
 1. Require it.
 ```lua
