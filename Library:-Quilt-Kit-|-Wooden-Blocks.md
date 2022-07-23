@@ -532,8 +532,41 @@ function love.mousepressed(x,y,button)
   end -- print(mousecount)
 end
 ```
-
 ![love_FdRZSYl9bd](https://user-images.githubusercontent.com/13181256/179367477-86a2d1c8-8be7-40e1-8a41-7da835f87ba9.gif)
+
+### Create (Standard)
+```lua
+local followme = {x = 100, y = 100}
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "follow_followme",
+  type = "mouse",
+  collide_connected = false,
+  body1 = Wb.get_body_by_name("block1"),
+  x = Wb.get_properties_by_name("block1").cx,
+  y = Wb.get_properties_by_name("block1").cy,
+})
+```
 
 ## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
