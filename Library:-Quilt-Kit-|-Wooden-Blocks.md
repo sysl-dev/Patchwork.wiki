@@ -137,10 +137,108 @@ Does what it says on the tin, acts like a rope.
 
 ![image](https://user-images.githubusercontent.com/13181256/172536472-158c766b-10c3-4ef3-9f23-a89ee9ea9dff.png)
 
+#### Creating a simple Rope Joint
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "see-saw",
+  type = "rope",
+  collide_connected = true,
+  pool = scene.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1").cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x2 = Wb.get_properties_by_name("block2", Wb.object_pool).cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+  max_length = 64,
+})
+```
+![image](https://user-images.githubusercontent.com/13181256/180619139-76a2bfc9-bc3b-4025-8ac8-52cafcf0bc9b.png)
+
+
 ### Distance Joint
 Acts like there is a stick between two objects. Note, the stick can overlap with the objects. May be worthwhile to use revolve joints w/ rectangles instead. 
 
 ![image](https://user-images.githubusercontent.com/13181256/172537074-783bb3ec-ec56-4342-9477-073c2f5072f0.png)
+
+#### Creating a simple Distance Joint
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "joint2",
+  type = "distance",
+  collide_connected = true,
+  pool = scene.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1").cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+  x2 = Wb.get_properties_by_name("block2", Wb.object_pool).cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy,
+})
+```
+![image](https://user-images.githubusercontent.com/13181256/180619258-ad0f798e-60f9-4e2c-aab3-440ae5217872.png)
+
+
 
 ### Weld Joint
 Connect two objects together at any point in the world. 
