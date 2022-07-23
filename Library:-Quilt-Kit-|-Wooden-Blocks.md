@@ -576,6 +576,9 @@ Wb.get_joint_by_name("follow_followme"):setTarget(followme.x, followme.y)
 ```
 ![love_gUPG8vEYkC](https://user-images.githubusercontent.com/13181256/180623181-8844a8d0-b620-4c23-8ec5-e94108db44ee.gif)
 
+## Pulley Joint
+Acts like a pulley system between two objects with a fake rope between them.
+
 
 ## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
