@@ -579,6 +579,59 @@ Wb.get_joint_by_name("follow_followme"):setTarget(followme.x, followme.y)
 ## Pulley Joint
 Acts like a pulley system between two objects with a fake rope between them.
 
+### Create
+```lua 
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "roof",
+  x = 0,
+  y = 0,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool + 1] = Wb.create_joint({
+  name = "platf",
+  type = "pulley",
+  collide_connected = true,
+  pool = Wb.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1", Wb.object_pool).cx,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy-8,
+  x2 = Wb.get_properties_by_name("block2", Wb.object_pool).cx,
+  y2 = Wb.get_properties_by_name("block2", Wb.object_pool).cy-8,
+  ax = 0,
+  ay = 0,
+  gx1 = Wb.get_properties_by_name("block1", Wb.object_pool).cx,
+  gy1 = 16,
+  gx2 = Wb.get_properties_by_name("block2", Wb.object_pool).cx,
+  gy2 = 16,
+  ratio = 1,
+})
+```
+![image](https://user-images.githubusercontent.com/13181256/180623769-57976f54-9dc9-414f-a5bf-73b357c354c4.png)
+
 
 ## Friction Joint
 Reduces speed between two objects. Really needs a watcher to be useful.
@@ -590,20 +643,32 @@ Link two objects and control the relative motion between them. Position and rota
 # Changing the Update Loop
 ## Add Callback Rules
 Making changes to a [World](https://love2d.org/wiki/World) is not allowed inside of the beginContact, endContact, preSolve, and postSolve callback functions, as BOX2D locks the world during these callbacks.
+
+## Adding Rules
+You add it from the callback type, name of the rule and a function to add.
 ```lua
-WBox.add_rule("begin", "fun", function (a, b, coll)
-  print("begin", a, b, coll)
+Wb.add_rule("begin", "test_rule_1", function (a, b, coll)
+  print("begin", a, b, coll) -- Print Callback
 end)
 
-WBox.add_rule("end", "fun", function (a, b, coll)
-  print("end", a, b, coll)
+Wb.add_rule("end", "test_rule_2", function (a, b, coll)
+  print("end", a, b, coll) -- Print Callback
 end)
 
-WBox.add_rule("pre", "fun", function (a, b, coll)
-  print("pre", a, b, coll)
+Wb.add_rule("pre", "test_rule_3", function (a, b, coll)
+  print("pre", a, b, coll) -- Print Callback
 end)
 
-WBox.add_rule("post", "fun", function (a, b, coll, normalimpulse, tangentimpulse)
-  print("post", a, b, coll, normalimpulse, tangentimpulse)
+Wb.add_rule("post", "test_rule_4", function (a, b, coll, normalimpulse, tangentimpulse)
+  print("post", a, b, coll, normalimpulse, tangentimpulse) -- Print Callback
 end)
+```
+
+## Removing Rules
+You remove it from the callback type and the name of the rule.
+```lua
+Wb.remove_rule("begin", "test_rule_1")
+Wb.remove_rule("end", "test_rule_2")
+Wb.remove_rule("pre", "test_rule_3")
+Wb.remove_rule("post", "test_rule_4")
 ```
