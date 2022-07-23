@@ -277,6 +277,51 @@ Connect two objects together as if they had a hinge between each point.
 
 ![image](https://user-images.githubusercontent.com/13181256/179366361-88c5d9b7-08a6-46f7-8600-c1cbf2c9dda2.png)
 
+### Create
+```lua 
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 18 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "joint4",
+  type = "revolute",
+  collide_connected = true,
+  pool = scene.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x = Wb.get_properties_by_name("block1").cx + 8 + 10,
+  y = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+})
+```
+![image](https://user-images.githubusercontent.com/13181256/180620429-01671871-0cff-47c7-a07a-4e1dec4551b1.png)
+
 
 ## Wheel Joint
 Allows the objects to pull apart from each other while pulling back together. Think like a pull-cord on a toy, if enough force is applied it separates, but one the force is removed it pulls back in. 
