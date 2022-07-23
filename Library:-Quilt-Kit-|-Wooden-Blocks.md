@@ -226,6 +226,52 @@ Connect two objects together at any point in the world.
 
 ![image](https://user-images.githubusercontent.com/13181256/179366313-14ca6c2c-a6b6-4de7-91e2-b000135b0410.png)
 
+### Create
+```lua
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "floor",
+  x = 0,
+  y = BASE_HEIGHT - 16,
+  w = BASE_WIDTH,
+  h = 16,
+  body_type = "static",
+  img = "floor",
+  __scale = true,
+})
+
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block1",
+  x = BASE_WIDTH/2 - 16 * 0,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
+  name = "block2",
+  x = BASE_WIDTH/2 + 16 * 1,
+  y = BASE_HEIGHT/2, 
+  w = 16,
+  h = 16,
+  body_type = "dynamic",
+  shape = "rectangle",
+})
+
+Wb.joint_pool[#Wb.joint_pool+1] = Wb.create_joint({
+  name = "joint3",
+  type = "weld",
+  collide_connected = true,
+  pool = scene.object_pool,
+  body1 = Wb.get_body_by_name("block1", Wb.object_pool),
+  body2 = Wb.get_body_by_name("block2", Wb.object_pool),
+  x1 = Wb.get_properties_by_name("block1").cx + Wb.get_properties_by_name("block1").w/2,
+  y1 = Wb.get_properties_by_name("block1", Wb.object_pool).cy,
+})
+```
+![image](https://user-images.githubusercontent.com/13181256/180619868-bd7d8d8f-1d14-44d7-82b1-7734d24b4567.png)
+
+
 ## Revolute Joint
 Connect two objects together as if they had a hinge between each point.
 
