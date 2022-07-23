@@ -131,13 +131,13 @@ WBox.add_rule("post", "fun", function (a, b, coll, normalimpulse, tangentimpulse
 end)
 ```
 
-## Box2D Joint Notes
+## Creating Joints
 ### Rope Joint
 Does what it says on the tin, acts like a rope.
 
 ![image](https://user-images.githubusercontent.com/13181256/172536472-158c766b-10c3-4ef3-9f23-a89ee9ea9dff.png)
 
-#### Creating a simple Rope Joint
+#### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "floor",
@@ -191,7 +191,7 @@ Acts like there is a stick between two objects. Note, the stick can overlap with
 
 ![image](https://user-images.githubusercontent.com/13181256/172537074-783bb3ec-ec56-4342-9477-073c2f5072f0.png)
 
-#### Creating a simple Distance Joint
+#### Creating
 ```lua
 Wb.object_pool[#Wb.object_pool+1] = Wb.create_simple_object({
   name = "floor",
