@@ -770,3 +770,10 @@ Wb.remove_rule("end", "test_rule_2")
 Wb.remove_rule("pre", "test_rule_3")
 Wb.remove_rule("post", "test_rule_4")
 ```
+
+## Do something once before the update of the world.
+If you need to do something once before the world updates, you can create a pre-update. This will run once.
+```lua
+--Wb.add_pre_update(rule_name, rule_function)
+Wb.add_pre_update("printer", function(dt) print("Hi!") end)
+```
