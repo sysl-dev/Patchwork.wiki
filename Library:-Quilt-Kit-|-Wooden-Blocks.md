@@ -1,6 +1,13 @@
 # About Wooden Blocks
 Wooden Blocks is a library that makes using Box2D a bit easier in love.
 
+# Test File (Love 11.4)
+[Love File](https://github.com/sysl-dev/Patchwork/blob/main/.test/WoodenBlockTest.love)
+
+<img src="https://user-images.githubusercontent.com/13181256/180626724-9c54b5ef-c527-4df1-a166-58a8b1cb4eaf.gif" height="200">
+
+Z - Left / X - Right / Space - Launch
+
 # Download
 Grab the latest version [here](https://github.com/sysl-dev/Patchwork/tree/main/library/Quilt/Kit/Wooden_Blocks), or use the [full Patchwork Library](https://github.com/sysl-dev/Patchwork).
 
@@ -777,4 +784,15 @@ If you need to do something once before the world updates, you can create a pre-
 ```lua
 --Wb.add_pre_update(rule_name, rule_function)
 Wb.add_pre_update("printer", function(dt) print("Hi!") end)
+```
+
+## Do something every update.
+If you need to do something once before the world updates, do the following.
+```lua
+--Wb.add_do_every_update(rule_name, rule_function)
+Wb.add_do_every_update("printer", function(dt) print("Hi!") end)
+
+-- Remove
+--Wb.remove_do_every_update(rule_name)
+.remove_do_every_update("printer")
 ```
