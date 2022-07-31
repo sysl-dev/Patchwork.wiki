@@ -166,23 +166,33 @@ Pixelscreen.capture_remove(name)
 If this is True a fade is not in progress. This will only work if used with fade_in/fade_out.
 
 ### fade_value
-```lua Pixelscreen.fade_value(float) ```
+```lua
+Pixelscreen.fade_value(float)
+```
 Set the fade value manually, if Pixelscreen.config.fade_done is true it will continue with the current fade in progress. If Pixelscreen.config.fade_done is false you can have it pause at that position.
 
 This can be used to manually control a fade for an effect.
 
 ### fade_image
-```lua Pixelscreen.fade_image(image) ```
+```lua
+Pixelscreen.fade_image(image)
+```
 Set a black/white image to use for the fade. The screen will darken from Black -> White.
 
 ### fade_color
-```lua Pixelscreen.fade_color(table) ```
+```lua
+Pixelscreen.fade_color(table)
+```
 Set the fade color by sending a love2d color table {float r, float g, float b, float a} each value is 0.0 to 1.0.
 
 ### fade_out
-```lua Pixelscreen.fade_out(speed) ```
+```lua
+Pixelscreen.fade_out(speed)
+```
 Default speed is 1, when this is called it will start a fade out process by setting Pixelscreen.config.fade_done to false and then to true when done.
 
 ### fade_in
-```lua Pixelscreen.fade_in(speed) ```
+```lua
+Pixelscreen.fade_in(speed)
+```
 Default speed is 1, when this is called it will start a fade out process by setting Pixelscreen.config.fade_done to false and then to true when done. This will play the fade in reverse.
