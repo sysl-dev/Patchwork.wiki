@@ -162,6 +162,8 @@ Pixelscreen.capture_remove(name)
 ```
 
 ## Fade Functions
+![love_35HpZQHPkj](https://user-images.githubusercontent.com/13181256/182005296-21d5d05f-974a-4ada-aa67-05dcb21911de.gif)
+
 ### Pixelscreen.config.fade_done
 If this is True a fade is not in progress. This will only work if used with fade_in/fade_out.
 
