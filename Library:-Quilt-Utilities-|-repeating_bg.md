@@ -29,7 +29,6 @@ Utilities.repeating_bg.set_repeat(Texture.system.background.pattern_01, "repeat"
 # draw
 Draw the image w/ quad.
 ```lua
-Utilities.repeating_bg.draw(Texture.system.background.pattern_01, "x32", math.floor(-timer), math.floor(-timer))
+Utilities.repeating_bg.draw(Texture.system.background.pattern_01, "x32", 0, 0)
 -- Image, Name set up in create, Standard Love Draw Options after: x, y, r, sx, sy, ox, oy, kx, ky)
-
 ```
