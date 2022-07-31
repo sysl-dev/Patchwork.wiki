@@ -29,8 +29,8 @@ This would return:
 ---etc
 [16] = {r,g,b,a} -- with RGBA being the color of the sixteenth square.
 red = {r,g,b,a} -- Same as value 4 above.
-red = {r,g,b,a} -- Same as value 1 above.
-red = {r,g,b,a} -- Same as value 16 above.
+black = {r,g,b,a} -- Same as value 1 above.
+background = {r,g,b,a} -- Same as value 16 above.
 }
 
 ```
