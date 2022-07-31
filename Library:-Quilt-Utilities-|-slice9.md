@@ -1,7 +1,7 @@
 # Setup
 This module loads everything by default.
 
-# Setup
+# Loading Images
 After you load your images into a table/sub-tables, point the library to that table.
 ```lua
 Utilities.content_loader.texture("Texture", "asset/texture")
