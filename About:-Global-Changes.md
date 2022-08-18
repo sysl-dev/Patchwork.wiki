@@ -39,12 +39,6 @@ BASE_WIDTH = size.w
 BASE_HEIGHT = size.h
 ```
 
-```lua
--- Another Library
-local size = {width = 320, height = 180}
-base_width = BASE_WIDTH or size.width
-base_height = BASE_HEIGHT or size.height
-```
 
 # Optional Global Default Changes
 See [Global Defaults - Quilt](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities-%7C-global_defaults).
