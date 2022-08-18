@@ -1,17 +1,17 @@
 # Setup
-See the [setup table details](https://github.com/sysl-dev/Patchwork/wiki/Library:-Quilt-Utilities) on the main page.
+If you enable this library it will create a new gfx table under love.
 
-# lg-resetcolor
+# Reset Color
 Create the function ```love.gfx.resetColor()``` that will set the color back to white.
 
-# lg-background
+# Background
 Creates the following function that will draw a rectangle the size of the current window. The color is based on the current color in Love2D's memory.
 ```lua
 love.gfx.background(padding)
 ```
 Padding is an optional function that will pad around the rectangle drawn.
 
-# lg-outlinePrint / lg-outlinePrintf
+# Print with outline
 Print text with outline, same options as love.graphics.print/printf
 ```lua
 love.gfx.outlinePrintf(settings, ...)
