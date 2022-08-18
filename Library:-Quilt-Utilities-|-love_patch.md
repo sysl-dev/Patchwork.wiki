@@ -4,6 +4,9 @@ If you enable this library it will create a new gfx table under love.
 # Reset Color
 Create the function ```love.gfx.resetColor()``` that will set the color back to white.
 
+# Reset BlendMode
+Create the function ```love.gfx.resetBlendMode()``` that will set the blendmode back to default.
+
 # Background
 Creates the following function that will draw a rectangle the size of the current window. The color is based on the current color in Love2D's memory.
 ```lua
