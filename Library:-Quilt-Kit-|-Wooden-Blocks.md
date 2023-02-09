@@ -31,6 +31,7 @@ Wb.setup({
 3. Add the update code under the love.update callback.
 ```lua
 Wb.update(dt, Wb.object_pool, Wb.joint_pool, optional velocity_iterations, optional position_iterations)
+-- The iterations allow you to give more time for physics to resolve, higher is better but more intensive. 
 ```
 4. Add a debug drawing function under the love.draw callback.
 ```lua
