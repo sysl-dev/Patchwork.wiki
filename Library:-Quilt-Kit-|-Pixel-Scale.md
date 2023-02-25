@@ -174,6 +174,17 @@ Pixelscreen.capture_remove(name)
 
 ## Fade Functions
 ![love_35HpZQHPkj](https://user-images.githubusercontent.com/13181256/182005296-21d5d05f-974a-4ada-aa67-05dcb21911de.gif)
+### Note
+There is a hidden "Move" shader that is available as well. Each fade_x funtion will accept "move" to access it.
+Examples: 
+```lua 
+      Pixelscreen.fade_image(Texture.system.fade.lod, "move")
+      Pixelscreen.fade_out(0.2, "move")
+
+      Pixelscreen.fade_image(Texture.system.fade.lod, "move")
+      Pixelscreen.fade_in(0.8, "move")
+```
+These are exclusive modes and will disable each shader depending on which is active.
 
 ### Pixelscreen.config.fade_done
 If this is True a fade is not in progress. This will only work if used with fade_in/fade_out.
