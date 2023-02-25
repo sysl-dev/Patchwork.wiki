@@ -61,6 +61,17 @@ Step down to the previous scale size.
 Pixelscreen.resize_smaller()
 ```
 
+### resize_love2d_window (width, height, resize)
+Used with the resize window callback
+```lua
+function love.resize(w, h)
+  Pixelscreen.resize_love2d_window(w, h, true)
+end
+```
+It will resize the image, and if resize is true it will also move the window to that size.
+```lua
+Pixelscreen.resize_love2d_window(w, h, resize)
+```
 
 ### change_vsync
 **Note:** num is the Löve [default values for VSYNC](https://love2d.org/wiki/love.window.setVSync).
