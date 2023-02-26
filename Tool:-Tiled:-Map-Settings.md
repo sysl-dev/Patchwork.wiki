@@ -32,7 +32,7 @@
 * Can be drawn behind, y sorted or in front of all sprites.
 * Uses the custom property **render_as**
 
-### Creating
+## Creating
 1. Right click on the layers panel
 2. New
 3. Image Layer<br>
@@ -40,10 +40,35 @@
 4. Select the image under the asset/texture folder
 
 
-### Setting Render Settings
+## Setting Render Settings
 1. Select the + under properties<br>
 ![image](https://user-images.githubusercontent.com/13181256/221431413-74b03e3f-30ea-4730-8d75-cbea15d7dc97.png)
 2. Select the render_as project property and type it in the box below<br>
 ![image](https://user-images.githubusercontent.com/13181256/221431448-5f3bed2c-0130-4c18-b4d1-ecffb4a266cb.png)
 3. Select background, over_top, or y_sort<br>
 ![image](https://user-images.githubusercontent.com/13181256/221431553-a0f07988-c5ed-4151-b481-c587b654cc92.png)
+
+# Object Layer
+## Colors
+* Collision - #aa0000 - 
+![image](https://user-images.githubusercontent.com/13181256/221433579-4e2aa879-02e4-4d21-9977-11971b696b4e.png)
+
+## Collision
+### Create
+1. Right click on the layers panel
+2. New
+3. Object Layer<br>
+![image](https://user-images.githubusercontent.com/13181256/221433281-36f60e0c-b490-45cb-8658-f76b9128c2cc.png)
+4. Name it Collision 
+
+## Setting Render Settings
+1. Select the + under properties
+2. Select _object_type_<br>
+![image](https://user-images.githubusercontent.com/13181256/221433346-0db10146-4bd5-4354-b7b2-a24e648b761a.png)
+3. Name it object_type
+4. select collision<br>
+![image](https://user-images.githubusercontent.com/13181256/221433376-9db15409-8d0b-4c5e-97bf-aee744e4da67.png)
+
+## Sign, Event, Warp, NPCS
+* Same as above, but name it as above and set the type as sprite<br>
+![image](https://user-images.githubusercontent.com/13181256/221433506-291df03b-0868-48f5-94c3-40a62994318f.png)
