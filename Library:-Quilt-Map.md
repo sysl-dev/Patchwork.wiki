@@ -57,6 +57,32 @@ Map.setup("library.Quilt.Kit.Map", map_settings)
 # Map.tileindex_from_pixels(x,y)
 * Gets the current tile from the map x/y position
 
+# Map.tileindex_from_tiled_cord(x,y)
+* Tiled sets the top left tile at 0/0
+* So get 0,0 get tileindex 1
 
+# Map.tileindex_from_cord(x,y)
+* Lua respecting starting top left tile at 1/1
+* So get 1,1 get tileindex 1
+
+# Map.tileindex_highlight(tileindex)
+* Highlight the current tile at tileindex with a red square.
+
+# Map.set_tile(tileindex, tile, layer)
+* Set a tile based on index 
+* Will remain even on map unloading for now.
+* Will not remain after restarting game
+* _layer_ is based on the layer name in tiled.
+
+# Map.set_tilearea(tileindex, tile_table, layer)
+* Set a tile based on index 
+* Will remain even on map unloading for now.
+* Will not remain after restarting game
+* _layer_ is based on the layer name in tiled.
+* use 0 when sending the tiletable to not replace that tile
+* example:
+```lua
+Map.set_tilearea(selected_tile, {3, 0,3,0,3,3,3,0,3,0}, "OnTop")
+```
 
 ***
