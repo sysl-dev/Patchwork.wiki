@@ -43,3 +43,9 @@ my = love.mouse.getX() -- Function for tracking mouse y
 }
 ```
 This can be used to print information to the screen to track information.
+
+# Test Shader
+```lua 
+Utilities.debug_tools.test_shader(CODE_BLOCK_TEXT)
+```
+Tests to make sure a shader does not have any errors.
