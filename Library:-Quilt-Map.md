@@ -13,7 +13,7 @@ Map.RENDER_REFLECTIONS = 1
 Map.RENDER_BACKGROUND = 2
 Map.RENDER_SPRITE = 3
 ```
-## Current Configuration (access Map.Current[value]
+## Current Configuration (access Map.Current[value])
 * x - Current X Pos
 * y - Current Y Pos
 * map - Current Map Loaded 
@@ -44,5 +44,19 @@ local map_settings = {
 Map = require("library.Quilt.Kit.Map")
 Map.setup("library.Quilt.Kit.Map", map_settings)
 ```
+
+# Map.update(dt)
+* Updates the render distance for map tiles and sprites
+
+# Map.unload()
+* Removes map collision 
+
+# Map.load(map)
+* Loads a map
+
+# Map.tileindex_from_pixels(x,y)
+* Gets the current tile from the map x/y position
+
+
 
 ***
