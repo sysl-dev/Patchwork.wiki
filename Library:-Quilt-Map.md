@@ -25,6 +25,20 @@ Map.RENDER_SPRITE = 3
 * fixed_x_render_distance - Use this to limit how many tiles are rendered horizontal around player
 * fixed_y_render_distance - Use this to limit how many tiles are rendered vertical around player
 
+# Functions Used Internally
+
+## Map.util_tile_slicer(image, tilesize)
+* Creates a set of quads based on tileset image fed into the program.
+* used by Map.create_tilesets
+
+## Map.create_tilesets(folder_path, container)
+  * Scans the texture folder provided and creates tilesets based on 16x16 blocks OR if the tileset has
+  * _# at the end of it it will use that size instead.
+  * I don't expect I'll use non x16 tilesets but this is a nice just in case.
+
+## Map.map_file_loader(folder_path, container)
+ * Loads all the maps to an internal Map.map_tiles table
+ * Based on filename
 
 # Setup
 ```lua
@@ -86,3 +100,45 @@ Map.set_tilearea(selected_tile, {3, 0,3,0,3,3,3,0,3,0}, "OnTop")
 ```
 
 ***
+
+draw.lua
+***
+
+# Map.draw.setup()
+* Does nothing at this time
+
+# local layer_background_color(current_map)
+* Sets the background of the map based on the background color.
+
+# local layer_group(current_map, layer)
+* Errors when a map with Layer Groups is loaded
+
+# local layer_image(current_map, layer, x, y)
+  * Images are behind everything or in front of everything.
+  * Images can y_sort as well
+  * Repeating images are not supported.
+ * Based on layer.properties.render_as (background, y_sort, overtop)
+
+# local layer_object(current_map, layer, x, y)
+ * Draws the bounding box of the object
+
+# local layer_no_sort(current_map, layer, level, x, y)
+ * Draw layers that do not require to be split along the Y position
+ * Speeds up the number of calls to Deep Slog
+
+# local layer_slice(current_map, layer, map_y, x, y)
+ * Same as above but splits layers into y sorted chunks so sprites appear in front/behind as required
+
+# layer_tile(current_map, layer, x, y)
+ * Uses layer_no_sort to draw tiles behind or in front of everything
+
+# Map.draw.area(x, y)
+ * Draw the map based on position of x/y and tiles set to be visible 
+
+# Map.draw.update(dt, current_map)
+ * Update tile animations and advance animation frames
+ * Currently maps only have one animation set
+
+
+
+
