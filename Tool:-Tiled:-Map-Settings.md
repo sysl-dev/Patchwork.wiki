@@ -1,3 +1,17 @@
+# Map Properties
+* animation_frames - Number of tiles to use for animation
+* animation_speed - Time in seconds (float) for animations
+* start_tile_animation_on - When in the tileset do animated tiles start
+* camera_adj_x - Adjust position of the camera
+* camera_adj_y - Adjust position of the camera but y
+* camera_house - Center camera on the map
+* dark_map - Apply the lightmap canvas
+* dark_map_color - What color is the canvas
+* lock_x - Stop the camera from moving along x
+* lock—y - Stop the camera from moving along y
+* map_script_name - If this is defined, run a script on loading the map
+* sprite_reflections - Does this map have reflections enabled?
+
 # Tile Layer
 ## Background
 * Drawn behind all sprites
