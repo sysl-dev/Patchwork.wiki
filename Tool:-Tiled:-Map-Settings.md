@@ -1,6 +1,9 @@
 # Tile Layer
 ## Background
+* Drawn behind all sprites
 * Has the custom property **render_as**: _background_.
+* Stacking these will render them in order of bottom to top if you need to combine background layers.
+
 ### Creating
 1. Right click on the layers panel
 2. New
@@ -15,4 +18,13 @@
 3. Select background<br>
 ![image](https://user-images.githubusercontent.com/13181256/221431553-a0f07988-c5ed-4151-b481-c587b654cc92.png)
 
+## Sorted
+* Drawn behind/in front of all sprites depending on y position.
+* Has the custom property **render_as**: _y_sort_.
+* Use the steps above, but select _y_sort_ at the end.
+
+## OnTop
+* Drawn on top of all sprites.
+* Has the custom property **render_as**: _over_top_.
+* Use the steps above, but select _over_top_ at the end.
 
