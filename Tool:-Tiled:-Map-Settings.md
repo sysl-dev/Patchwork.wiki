@@ -50,8 +50,12 @@
 
 # Object Layer
 ## Colors
-* Collision - #aa0000 - 
-![image](https://user-images.githubusercontent.com/13181256/221433579-4e2aa879-02e4-4d21-9977-11971b696b4e.png)
+* Collision - #aa0000 - ![image](https://user-images.githubusercontent.com/13181256/221433579-4e2aa879-02e4-4d21-9977-11971b696b4e.png)
+* Warp - #8800cc - ![image](https://user-images.githubusercontent.com/13181256/221433742-15f8c839-5d1f-46de-b50f-e1b8149f0afa.png)
+* Event - #48cf00 - ![image](https://user-images.githubusercontent.com/13181256/221433761-56fc3694-cc03-4764-84f9-4a3404bd9576.png)
+* Sign - #ffaa00 - ![image](https://user-images.githubusercontent.com/13181256/221433777-dc9f290a-483f-4c67-a92c-9dc71574ff0e.png)
+* NPCS - #23bdff - ![image](https://user-images.githubusercontent.com/13181256/221433788-447f9b76-404d-4707-8a9f-cf5c7de07cc2.png)
+
 
 ## Collision
 ### Create
