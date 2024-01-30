@@ -20,13 +20,16 @@
   6. float - Height
   7. table - Interactive Map
 
-### Default Map
+### Default Interactive Map
   * up: -1
   * down: +1
   * left: -1
   * right: +1
 
-
+### Processing
+  * Number - Move that many spaces on the Node Map table, Table will loop over/under values.
+  * String - Move to that UI element
+  * Function - Do this function 
 
 # Library Storage
 ## m.storage
