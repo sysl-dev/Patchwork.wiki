@@ -1,5 +1,34 @@
-# Library Storage
+# Memory Maps
+## Draw Queue Table
+### STANDARD TABLE - Each draw item has a standard table with the following elements
+  1. function - Drawing Function
+  2. bool - Can the virtual cursor land on this UI Item
+  3. string - NodeID, NodeID format [ui_name] .. [node_name]. This forces a unique id at least between UIs.
+  4. string - Cursor Type - The type of virtual cursor that should be used when over this item.
+  5. float - X Position
+  6. float - Y Position
+  7. float - Width
+  8. float - Height
 
+## NODE MAP
+### HASH TABLE - Each node map has the UI_NAME as the first hash, then it generates a STANDARD TABLE of nodes.
+  1. string - ID of node
+  2. string - Cursor Type - The type of virtual cursor that should be used when over this item.
+  3. float - X Position
+  4. float - Y Position
+  5. float - Width
+  6. float - Height
+  7. table - Interactive Map
+
+### Default Map
+  * up: -1
+  * down: +1
+  * left: -1
+  * right: +1
+
+
+
+# Library Storage
 ## m.storage
 * __uis - a list of UIs with draw instructions and additional cursor data.
   * ```__uis[ui name][1 ... ♾️]```
